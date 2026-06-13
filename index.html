@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>שאלון רפואי</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Assistant:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f9f5ef;
+    --warm-white: #fdfaf6;
+    --sage: #7a9e8e;
+    --sage-light: #a8c4b8;
+    --sage-dark: #4d7a6a;
+    --clay: #c4956a;
+    --clay-light: #e8c9a8;
+    --text-dark: #2c2c2c;
+    --text-mid: #5a5a5a;
+    --text-light: #8a8a8a;
+    --border: #ddd5c8;
+    --shadow: rgba(122,158,142,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Assistant', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    direction: rtl;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(168,196,184,0.25) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(196,149,106,0.15) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .page-wrapper {
+    position: relative; z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 52px;
+    animation: fadeDown 0.7s ease both;
+  }
+  .logo-circle {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 8px 24px rgba(77,122,106,0.25);
+  }
+  .logo-circle svg { width: 36px; height: 36px; fill: white; }
+  .subtitle {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.4rem;
+    color: var(--text-dark);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .divider-leaf {
+    display: flex; align-items: center; gap: 12px;
+    margin: 16px auto 0; width: fit-content;
+  }
+  .divider-leaf::before, .divider-leaf::after {
+    content: ''; width: 60px; height: 1px;
+  }
+  .divider-leaf::before { background: linear-gradient(90deg, transparent, var(--sage-light)); }
+  .divider-leaf::after  { background: linear-gradient(90deg, var(--sage-light), transparent); }
+  .leaf-icon { color: var(--sage); font-size: 1.1rem; }
+  .form-card {
+    background: var(--warm-white);
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px var(--shadow);
+    animation: fadeUp 0.6s ease both;
+  }
+  .form-card:nth-child(2){animation-delay:.1s}
+  .form-card:nth-child(3){animation-delay:.15s}
+  .form-card:nth-child(4){animation-delay:.2s}
+  .form-card:nth-child(5){animation-delay:.25s}
+  .form-card:nth-child(6){animation-delay:.3s}
+  .form-card:nth-child(7){animation-delay:.35s}
+  .section-title {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.25rem; font-weight: 500;
+    color: var(--sage-dark);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--clay-light);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-icon {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--sage-light), var(--sage));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 0.85rem;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
+  label {
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--text-mid); letter-spacing: 0.01em;
+  }
+  label .required { color: var(--clay); margin-right: 2px; }
+  input[type="text"], input[type="email"], input[type="tel"],
+  input[type="date"], input[type="number"], select, textarea {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Assistant', sans-serif;
+    font-size: 0.95rem; color: var(--text-dark);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    direction: rtl; outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(122,158,142,0.15);
+  }
+  textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+  select {
+    cursor: pointer; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a9e8e' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: left 14px center;
+    padding-left: 36px;
+  }
+  .radio-group { display: flex; gap: 12px; flex-wrap: wrap; }
+  .radio-option {
+    display: flex; align-items: center; gap: 7px;
+    cursor: pointer; padding: 8px 16px;
+    border-radius: 50px; border: 1.5px solid var(--border);
+    background: white; font-size: 0.9rem; color: var(--text-mid);
+    transition: all 0.2s; user-select: none;
+  }
+  .radio-option input[type="radio"] { display: none; }
+  .radio-option:has(input:checked) {
+    border-color: var(--sage);
+    background: rgba(122,158,142,0.1);
+    color: var(--sage-dark); font-weight: 600;
+  }
+  .radio-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--border); background: white;
+    transition: all 0.2s; flex-shrink: 0;
+  }
+  .radio-option:has(input:checked) .radio-dot {
+    border-color: var(--sage); background: var(--sage);
+    box-shadow: inset 0 0 0 3px white;
+  }
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .check-item {
+    display: flex; align-items: center; gap: 9px;
+    cursor: pointer; padding: 9px 14px;
+    border-radius: 10px; border: 1.5px solid var(--border);
+    background: white; font-size: 0.88rem; color: var(--text-mid);
+    transition: all 0.2s; user-select: none;
+  }
+  .check-item input[type="checkbox"] { display: none; }
+  .check-item:has(input:checked) {
+    border-color: var(--clay);
+    background: rgba(196,149,106,0.08);
+    color: var(--text-dark);
+  }
+  .check-box {
+    width: 16px; height: 16px; border-radius: 5px;
+    border: 2px solid var(--border); background: white;
+    transition: all 0.2s; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .check-item:has(input:checked) .check-box {
+    border-color: var(--clay); background: var(--clay);
+  }
+  .check-item:has(input:checked) .check-box::after {
+    content: ''; width: 8px; height: 5px;
+    border-left: 2px solid white; border-bottom: 2px solid white;
+    transform: rotate(-45deg) translateY(-1px); display: block;
+  }
+  .note-box {
+    background: rgba(122,158,142,0.08);
+    border: 1px dashed var(--sage-light);
+    border-radius: 12px; padding: 14px 18px;
+    font-size: 0.85rem; color: var(--text-mid);
+    margin-bottom: 20px; line-height: 1.6;
+  }
+  .submit-section {
+    text-align: center; margin-top: 12px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .submit-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 52px;
+    background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+    color: white; border: none; border-radius: 50px;
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.15rem; font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    box-shadow: 0 6px 24px rgba(77,122,106,0.35);
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(77,122,106,0.45); }
+  .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+  .submit-hint { margin-top: 14px; font-size: 0.82rem; color: var(--text-light); }
+  .error-msg {
+    display: none; margin-top: 16px;
+    background: rgba(196,100,80,0.1); border: 1px solid rgba(196,100,80,0.3);
+    border-radius: 10px; padding: 12px 18px;
+    color: #a04030; font-size: 0.88rem;
+  }
+  #success-msg {
+    display: none;
+    background: linear-gradient(135deg, rgba(122,158,142,0.15), rgba(168,196,184,0.2));
+    border: 1.5px solid var(--sage-light);
+    border-radius: 20px; padding: 48px 40px;
+    text-align: center; animation: fadeUp 0.5s ease;
+  }
+  #success-msg .success-icon {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; font-size: 1.8rem; color: white;
+  }
+  #success-msg h2 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.8rem; color: var(--sage-dark); margin-bottom: 10px;
+  }
+  #success-msg p { color: var(--text-mid); font-size: 1rem; line-height: 1.6; }
+  footer {
+    text-align: center; margin-top: 48px;
+    font-size: 0.8rem; color: var(--text-light);
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeUp   { from{opacity:0;transform:translateY(24px)}  to{opacity:1;transform:translateY(0)} }
+  @media(max-width:600px){
+    .form-card{padding:24px 20px}
+    .grid-2,.grid-3{grid-template-columns:1fr}
+    .checkbox-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:400px){ .checkbox-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header>
+    <div class="logo-circle">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C8.5 2 6 4.5 6 8c0 2.5 1.5 4.7 3.5 5.8V17h5v-3.2C16.5 12.7 18 10.5 18 8c0-3.5-2.5-6-6-6zm-1 17h2v1.5c0 .8-.7 1.5-1.5 1.5S10 21.3 10 20.5V19z"/>
+      </svg>
+    </div>
+    <p class="subtitle">שאלון רפואי לפני טיפול</p>
+    <div class="divider-leaf"><span class="leaf-icon">✦</span></div>
+  </header>
+
+  <div id="form-container">
+    <div class="note-box">
+      המידע שתמלאי בשאלון זה הינו סודי לחלוטין ומשמש לצורך מתן הטיפול המיטבי עבורך.
+      אנא מלאי את כל השדות בכנות ובשלמות.
+    </div>
+
+    <form id="intake-form">
+
+      <div class="form-card">
+        <div class="section-title"><div class="section-icon">👤</div>פרטים אישיים</div>
+        <div class="grid-2" style="margin-bottom:20px">
+          <div class="field-group">
+            <label>שם פרטי <span class="required">*</span></label>
+            <input type="text" name="first_name" required placeholder="שם פרטי">
+          </div>
+          <div class="field-group">
+            <label>שם משפחה <span class="required">*</span></label>
+            <input type="text" name="last_name" required placeholder="שם משפחה">
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:20px">
+          <div class="field-group">
+            <label>אימייל <span class="required">*</span></label>
+            <input type="email" name="email" required placeholder="example@email.com" dir="ltr">
+          </div>
+          <div class="field-group">
+            <label>טלפון <span class="required">*</span></label>
+            <input type="tel" name="phone" required placeholder="05X-XXXXXXX" dir="ltr">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>תאריך לידה <span class="required">*</span></label>
+          <input type="date" name="birthday" required style="max-width:220px" dir="ltr">
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="section-title"><div class="section-icon">🌸</div>היסטוריה גינקולוגית ומיילדותית</div>
+        <div class="grid-3" style="margin-bottom:20px">
+          <div class="field-group">
+            <label>מס׳ הריונות</label>
+            <input type="number" name="pregnancies" min="0" placeholder="0">
+          </div>
+          <div class="field-group">
+            <label>מס׳ לידות</label>
+            <input type="number" name="births" min="0" placeholder="0">
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>האם יש לידה קיסרית בעברך?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="cesarean" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="cesarean" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>האם עברת הפלות?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="miscarriages" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="miscarriages" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>האם עברת ניתוחי בטן רפואיים / קוסמטיים כולל לפרוסקופיה?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="abdominal_surgery" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="abdominal_surgery" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>האם עברת ניתוחים אחרים?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="other_surgery" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="other_surgery" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>ניתוחים הקשורים למפרק ירך?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="hip_surgery" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="hip_surgery" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="section-title"><div class="section-icon">🌙</div>מחזור חודשי</div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>האם ישנה וסת?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="has_period" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="has_period" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:18px">
+          <div class="field-group">
+            <label>משך הוסת (ימים)</label>
+            <input type="number" name="period_duration" min="0" max="20" placeholder="למשל: 5">
+          </div>
+          <div class="field-group">
+            <label>משך המחזור הממוצע (ימים)</label>
+            <input type="number" name="cycle_length" min="0" max="60" placeholder="למשל: 28">
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>האם מחזור סדיר?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="regular_cycle" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="regular_cycle" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>האם סובלת מדימומים / הכתמות לאורך המחזור?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="spotting" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="spotting" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>האם סובלת מדימום מסיבי או חלש?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="abnormal_bleeding" value="דימום מסיבי"><span class="radio-dot"></span>דימום מסיבי</label>
+            <label class="radio-option"><input type="radio" name="abnormal_bleeding" value="דימום חלש"><span class="radio-dot"></span>דימום חלש</label>
+            <label class="radio-option"><input type="radio" name="abnormal_bleeding" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>האם סובלת מכאבי ביוץ / וסת?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="period_pain" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="period_pain" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>אנדומטריוזיס / אדנומיוזיס</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="endometriosis" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="endometriosis" value="לא"><span class="radio-dot"></span>לא</label>
+            <label class="radio-option"><input type="radio" name="endometriosis" value="לא יודעת"><span class="radio-dot"></span>לא יודעת</label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>שחלות פוליציסטיות (PCOS)</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="pcos" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="pcos" value="לא"><span class="radio-dot"></span>לא</label>
+            <label class="radio-option"><input type="radio" name="pcos" value="לא יודעת"><span class="radio-dot"></span>לא יודעת</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>האם מונעת וסת ע״י הורמונים?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="hormonal_prevention" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="hormonal_prevention" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="section-title"><div class="section-icon">🩺</div>רקע רפואי</div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>האם כרגע יש מחלה פעילה או החלמה?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="active_illness" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="active_illness" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>האם סובלת מקרוהן / קוליטיס?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="crohn_colitis" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="crohn_colitis" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>האם נוטלת תרופות? אם כן, אילו?</label>
+          <textarea name="medications" placeholder="פרטי את שמות התרופות..."></textarea>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>פריצות דיסק / בעיות עמוד שדרה</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="disc_issues" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="disc_issues" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>חולי / דלקות חוזרות</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="recurring_illness" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="recurring_illness" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>רקע של סרטן</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="cancer_history" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="cancer_history" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="section-title"><div class="section-icon">🦴</div>תאונות ופציעות</div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>האם עברת תאונת דרכים?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="car_accident" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="car_accident" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:18px">
+          <label>נפילה / פציעה</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="fall_injury" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="fall_injury" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>חבלה משמעותית אחרת</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="significant_trauma" value="כן"><span class="radio-dot"></span>כן</label>
+            <label class="radio-option"><input type="radio" name="significant_trauma" value="לא"><span class="radio-dot"></span>לא</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="section-title"><div class="section-icon">📋</div>האם את סובלת מאחד או יותר מהדברים הבאים?</div>
+        <div class="checkbox-grid">
+          <label class="check-item"><input type="checkbox" name="symptoms" value="קושי בכניסה להריון"><span class="check-box"></span>קושי בכניסה להריון</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="אתגרי פוריות"><span class="check-box"></span>אתגרי פוריות</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="החלמה אחרי לידה"><span class="check-box"></span>החלמה אחרי לידה</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="צלקת"><span class="check-box"></span>צלקת</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="הידבקויות"><span class="check-box"></span>הידבקויות</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="בעיות עיכול"><span class="check-box"></span>בעיות עיכול</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="שלשולים/עצירות"><span class="check-box"></span>שלשולים / עצירות</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="גזים/בטן נפוחה"><span class="check-box"></span>גזים / בטן נפוחה</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="אי סבילות למזון/אלרגיות"><span class="check-box"></span>אי סבילות למזון / אלרגיות</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאב בשלפוחית שתן"><span class="check-box"></span>כאב בשלפוחית שתן</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאב ביחסי מין"><span class="check-box"></span>כאב ביחסי מין</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבים בנרתיק/פרינאום"><span class="check-box"></span>כאבים בנרתיק / פרינאום</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאב בעצם זנב"><span class="check-box"></span>כאב בעצם זנב</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאב/הקרנה לרקטום"><span class="check-box"></span>כאב / הקרנה לרקטום</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבים בישבן"><span class="check-box"></span>כאבים בישבן</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבים ברגליים"><span class="check-box"></span>כאבים ברגליים</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבים באגן"><span class="check-box"></span>כאבים באגן</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבי גב"><span class="check-box"></span>כאבי גב</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבי מפרקים"><span class="check-box"></span>כאבי מפרקים</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבי ברכיים/כתפיים"><span class="check-box"></span>כאבי ברכיים / כתפיים</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבים באזור הבטן"><span class="check-box"></span>כאבים באזור הבטן</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבים באזור החזה"><span class="check-box"></span>כאבים באזור החזה</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבים בקו החזייה/שכמות"><span class="check-box"></span>כאבים בקו החזייה / שכמות</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבי מפשעות"><span class="check-box"></span>כאבי מפשעות</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="פאוץ׳/נפיחות בבטן תחתונה"><span class="check-box"></span>פאוץ׳ / נפיחות בבטן תחתונה</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאב/נפיחות באזור הפות"><span class="check-box"></span>כאב / נפיחות באזור הפות</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="בעיות שליטה בסוגרים"><span class="check-box"></span>בעיות שליטה בסוגרים</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="צרבות/ריפלוקס"><span class="check-box"></span>צרבות / ריפלוקס</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="קשיי נשימה"><span class="check-box"></span>קשיי נשימה</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="לחץ בחזה"><span class="check-box"></span>לחץ בחזה</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="טחורים/פיסורה"><span class="check-box"></span>טחורים / פיסורה</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבי ראש/מיגרנות"><span class="check-box"></span>כאבי ראש / מיגרנות</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבים בצוואר"><span class="check-box"></span>כאבים בצוואר</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="כאבים/רגישות באזור הטבור"><span class="check-box"></span>כאבים / רגישות באזור הטבור</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="בצקות"><span class="check-box"></span>בצקות</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="בלוטת תריס"><span class="check-box"></span>בלוטת תריס</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="התקפי חרדה"><span class="check-box"></span>התקפי חרדה</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="פגיעה מינית"><span class="check-box"></span>פגיעה מינית</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="פוסט טראומה"><span class="check-box"></span>פוסט טראומה</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="גיל מעבר"><span class="check-box"></span>גיל מעבר</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="גלי חום"><span class="check-box"></span>גלי חום</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="אוסטאופורוזיס"><span class="check-box"></span>אוסטאופורוזיס</label>
+          <label class="check-item"><input type="checkbox" name="symptoms" value="בקע"><span class="check-box"></span>בקע</label>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="section-title"><div class="section-icon">💬</div>שאלות פתוחות</div>
+        <div class="field-group" style="margin-bottom:20px">
+          <label>מדוע הגעת היום לטיפול?</label>
+          <textarea name="reason_for_visit" rows="4" placeholder="ספרי במה אנחנו יכולות לעזור לך..."></textarea>
+        </div>
+        <div class="field-group" style="margin-bottom:20px">
+          <label>תלונות וכל עניין רפואי אחר שתרצי לשתף</label>
+          <textarea name="additional_complaints" rows="4" placeholder="כל מידע נוסף שחשוב לך לציין..."></textarea>
+        </div>
+        <div class="field-group">
+          <label>אילו טיפולים את עושה בשגרה?</label>
+          <textarea name="routine_treatments" rows="3" placeholder="למשל: פיזיותרפיה, דיקור, עיסוי..."></textarea>
+        </div>
+      </div>
+
+      <div class="submit-section">
+        <button type="submit" class="submit-btn" id="submit-btn">
+          <span>שליחת השאלון</span>
+          <span>✦</span>
+        </button>
+        <p class="submit-hint">לחצי פעם אחת והמתיני לאישור השליחה</p>
+        <div class="error-msg" id="error-msg">
+          אירעה שגיאה בשליחה. אנא נסי שוב או פני למטפלת.
+        </div>
+      </div>
+
+    </form>
+
+    <div id="success-msg">
+      <div class="success-icon">✓</div>
+      <h2>השאלון נשלח בהצלחה!</h2>
+      <p>תודה רבה על מילוי השאלון.<br>נחזור אלייך בהקדם לתיאום הטיפול.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 · כל הזכויות שמורות</p>
+  </footer>
+
+</div>
+
+<script>
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzqq50sNB7l76qTR7nCfF6Rl2plixKBkDN0QQA0RIwfrMNHcUWMSqrITUJMw5_4aMAq/exec";
+
+  document.getElementById('intake-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('submit-btn');
+    const errorDiv = document.getElementById('error-msg');
+    btn.disabled = true;
+    btn.innerHTML = '<span>שולחת...</span>';
+    errorDiv.style.display = 'none';
+
+    const form = e.target;
+    const data = new FormData(form);
+
+    const symptoms = [...form.querySelectorAll('input[name="symptoms"]:checked')]
+      .map(cb => cb.value).join(', ');
+
+    const payload = {
+      first_name:           data.get('first_name') || '',
+      last_name:            data.get('last_name') || '',
+      email:                data.get('email') || '',
+      phone:                data.get('phone') || '',
+      birthday:             data.get('birthday') || '',
+      pregnancies:          data.get('pregnancies') || '',
+      births:               data.get('births') || '',
+      cesarean:             data.get('cesarean') || '',
+      miscarriages:         data.get('miscarriages') || '',
+      abdominal_surgery:    data.get('abdominal_surgery') || '',
+      other_surgery:        data.get('other_surgery') || '',
+      hip_surgery:          data.get('hip_surgery') || '',
+      has_period:           data.get('has_period') || '',
+      period_duration:      data.get('period_duration') || '',
+      cycle_length:         data.get('cycle_length') || '',
+      regular_cycle:        data.get('regular_cycle') || '',
+      spotting:             data.get('spotting') || '',
+      abnormal_bleeding:    data.get('abnormal_bleeding') || '',
+      period_pain:          data.get('period_pain') || '',
+      endometriosis:        data.get('endometriosis') || '',
+      pcos:                 data.get('pcos') || '',
+      hormonal_prevention:  data.get('hormonal_prevention') || '',
+      active_illness:       data.get('active_illness') || '',
+      crohn_colitis:        data.get('crohn_colitis') || '',
+      medications:          data.get('medications') || '',
+      disc_issues:          data.get('disc_issues') || '',
+      recurring_illness:    data.get('recurring_illness') || '',
+      cancer_history:       data.get('cancer_history') || '',
+      car_accident:         data.get('car_accident') || '',
+      fall_injury:          data.get('fall_injury') || '',
+      significant_trauma:   data.get('significant_trauma') || '',
+      symptoms:             symptoms,
+      reason_for_visit:     data.get('reason_for_visit') || '',
+      additional_complaints:data.get('additional_complaints') || '',
+      routine_treatments:   data.get('routine_treatments') || ''
+    };
+
+    try {
+      const response = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+
+      if (result.status === 'success') {
+        form.style.display = 'none';
+        document.querySelector('.note-box').style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+      } else {
+        throw new Error(result.message || 'Unknown error');
+      }
+    } catch (err) {
+      console.error(err);
+      errorDiv.style.display = 'block';
+      btn.disabled = false;
+      btn.innerHTML = '<span>שליחת השאלון</span><span>✦</span>';
+    }
+  });
+</script>
+</body>
+</html>
